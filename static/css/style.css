@@ -1,5 +1,5 @@
 .hero {
-  padding: 180px 0 120px;
+  padding: 100px 0 80px;
   position: relative;
   overflow: hidden;
   background:
@@ -55,7 +55,7 @@
 }
 .hero-social a {
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: 2rem;
 }
 .hero-social a:hover {
   color: var(--primary);
@@ -111,7 +111,7 @@
   line-height: 1.4;
 }
 .featured-in {
-  padding: 55px 0;
+  padding: 45px 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: var(--white);
@@ -130,7 +130,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 3rem 4rem;
+  gap: 2.5rem;
 }
 .featured-in-grid span {
   font-family: var(--serif);
@@ -205,7 +205,7 @@
 }
 .expertise-card {
   background: var(--white);
-  padding: 2.75rem 2.25rem;
+  padding: 2rem;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   transition: all 0.35s var(--ease);
@@ -216,16 +216,16 @@
   border-color: var(--accent);
 }
 .expertise-icon {
-  width: 60px;
-  height: 60px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: rgba(201, 155, 63, 0.15);
   color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
   transition: all 0.3s var(--ease);
 }
 .expertise-card:hover .expertise-icon {
@@ -234,12 +234,13 @@
   transform: rotate(-6deg);
 }
 .expertise-card h3 {
-  font-size: 1.35rem;
+  font-size: 1.1rem;
   margin-bottom: 0.75rem;
+  font-weight: bold;
 }
 .expertise-card p {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   margin: 0;
 }
 .ach-grid {
@@ -457,7 +458,7 @@
 }
 .testi-card {
   background: var(--white);
-  padding: 2.75rem 2.25rem;
+  padding: 2rem;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   position: relative;
@@ -466,7 +467,7 @@
   font-size: 2.5rem;
   color: var(--accent);
   line-height: 1;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0;
   font-family: var(--serif);
   display: block;
 }
@@ -476,7 +477,7 @@
   font-style: italic;
   line-height: 1.6;
   color: var(--text);
-  margin: 0 0 1.75rem;
+  margin: 0 0 1rem;
 }
 .testi-author {
   font-size: 0.85rem;

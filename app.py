@@ -5,6 +5,7 @@ from flask_login import LoginManager
 from flask_migrate import Migrate
 from config import Config
 from Models.user import User
+from Home.routes import home
 from Auth.routes import auth
 from Shop.routes import shop, cache, redis_client
 from Admin.routes import admin
@@ -17,6 +18,7 @@ def create_app():
   redis_client.init_app(app)
   Migrate(app, db)
 
+  app.register_blueprint(home)
   app.register_blueprint(auth)
   app.register_blueprint(shop)
   app.register_blueprint(admin)

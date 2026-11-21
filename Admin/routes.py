@@ -240,6 +240,7 @@ def verify_payment(payment_id, order_id):
 
   order.payment_status = "Paid"
   order.status = "Closed"
+  order.cart_order.status = "Closed"
   payment.status = "Confirmed"
   db.session.commit()
   flash("Payment confirmed successfully", "info")

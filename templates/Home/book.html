@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block title %}
+Unconstitutional Book
+{% endblock %}
+
+{% block body_class %}
+Unconstitutional Book
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/book.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+
+{% block content %}
+<section class="bl-hero">
+  <div class="bl-brushstroke" aria-hidden="true"></div>
+
+  <div class="container bl-hero-grid">
+
+    <div class="bl-hero-copy reveal">
+
+      <h1 class="bl-title" aria-label="Unconstitutional">
+        <img src="../../static/images/UC - Horizontal Logo.png" alt="Horizontal-Logo">
+      </h1>
+
+      <p class="bl-tagline">
+        How the Supreme Court sabotaged the implementation of the
+        Constitution of Kenya 2010.
+      </p>
+
+      <p class="bl-byline">
+        by <strong>Marilyn M. Kamuru</strong>
+      </p>
+
+      <div class="bl-hero-cta">
+        <a target="_blank" href="{{ url_for('shop.catalogue') }}" class="btn btn-primary">Buy The
+          Book</a>
+      </div>
+
+      <ul class="bl-specs">
+        <li>
+          <span class="bl-spec-label">Publication</span>
+          <span class="bl-spec-value">Published · 2026</span>
+        </li>
+        <li>
+          <span class="bl-spec-label">Format</span>
+          <span class="bl-spec-value">Hardcover · Paperback</span>
+        </li>
+        <li>
+          <span class="bl-spec-label">Language</span>
+          <span class="bl-spec-value">English</span>
+        </li>
+        <li>
+          <span class="bl-spec-label">Category</span>
+          <span class="bl-spec-value">Constitutional Law · Gender &amp; Politics</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="bl-hero-cover reveal">
+      <div class="bl-cover-wrap">
+        <img src="../../static/images/UC by MMK Cover-Front.webp" alt="Marilyn M. Kamuru">
+        <div class="bl-cover-shadow" aria-hidden="true"></div>
+      </div>
+
+      <p class="bl-cover-caption">
+        <i class="bi bi-bookmark-star"></i>
+        Published · 2026
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="bl-pullquote-section">
+  <div class="container">
+    <blockquote class="bl-pullquote reveal">
+      <p>
+        What is our recourse when the Supreme Court gets it wrong?
+        Marilyn Kamuru makes the novel argument that anti-constitutional
+        judgments lack the force of law, and that Chapter 1 restores
+        constitutional supremacy by allowing the people to be unbound by
+        such judgments.
+      </p>
+      <footer>
+        <strong>Walkwa Wanyoike</strong>
+        <span>Constitutional Lawyer</span>
+      </footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="bl-about" id="about">
+  <div class="container bl-about-grid">
+
+    <div class="bl-about-main reveal">
+      <span class="eyebrow">About the book</span>
+      <h2 class="bl-section-title">
+        Gender Quotas in Kenya.
+      </h2>
+      <p style="margin-top: -1.5rem;">Feminist Reflections on Progress and Backlash</p>
+
+      <p class="bl-about-para">Drawing on over a decade and a half of first-hand experience, leading legal scholar
+        and feminist activist Marilyn Kamuru documents the important role African feminist organizing plays in
+        defining and defending gender-equality policy in Kenya and beyond.</p>
+
+      <p class="bl-about-para">
+        Kamuru's findings highlight the important questions that African feminism poses to global efforts towards
+        gender equality. How do quotas really impact gender equity? How are they used to limit debates about it?
+        What does the dominance of typical WROs and INGOs in all areas of gender policy say about their own roles in
+        inscribing such limits? And what alternatives are African feminist movements such as WeAre52pc and
+        EndFemicide offering?
+      </p>
+
+      <div class="bl-core">
+        <span class="bl-core-label">The central argument</span>
+        <p>
+          At the core of her argument is that women are sovereign - and that
+          all branches of government (the executive, parliament, and the
+          judiciary) lack the constitutional authority to derogate from this
+          sovereignty.
+        </p>
+      </div>
+    </div>
+
+    <aside class="bl-about-side reveal">
+      <div class="bl-specs-card">
+        <h3>Publication details</h3>
+        <dl>
+          <dt>Publication</dt>
+          <dd>Published · 2026</dd>
+
+          <dt>Format</dt>
+          <dd>Hardcover · Paperback</dd>
+
+          <dt>Language</dt>
+          <dd>English</dd>
+
+          <dt>Category</dt>
+          <dd>Constitutional Law · Gender &amp; Politics</dd>
+
+          <dt>Pages</dt>
+          <dd>TBA</dd>
+        </dl>
+        <a target="_blank"
+          href="https://www.eventbrite.com/e/celebrating-marilyn-kamurus-debut-book-tickets-2004277058636?utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-term=listing&utm-source=wsa&aff=ebdsshwebmobile"
+          class="btn btn-primary btn-sm bl-specs-cta">
+          Book Launch Recap
+        </a>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<section class="bl-foreword">
+  <div class="container">
+    <div class="bl-foreword-inner reveal">
+      <span class="eyebrow eyebrow-light">Excerpt from the foreword</span>
+      <blockquote class="bl-foreword-quote">
+        <i class="bi bi-quote" aria-hidden="true"></i>
+        <p>
+          In my view the valid question asked here about the implementation
+          of the Constitution is fundamentally political. Kenya does not
+          have a political leadership that is committed to the
+          implementation of the Constitution.
+        </p>
+      </blockquote>
+      <footer class="bl-foreword-attr">
+        <strong>Dr. Willy Mutunga</strong>
+        <span>Chief Justice &amp; President, Supreme Court of Kenya, 2011–2016</span>
+      </footer>
+    </div>
+  </div>
+</section>
+
+<section class="bl-videos" id="videos">
+  <div class="container">
+
+    <div class="bl-videos-head reveal">
+      <span class="eyebrow center">Watch</span>
+      <h2 class="bl-section-title" style="margin-bottom: 0.75rem;">
+        Conversations on the book
+      </h2>
+      <p class="bl-videos-intro">
+        Two media interviews exploring the central arguments of Un-Constitutional, the constitutional questions they
+        raise, and what they mean for Kenya's democratic future.
+      </p>
+    </div>
+
+    <div class="bl-videos-grid">
+
+      <div class="bl-video reveal">
+        <div class="bl-video-frame">
+          <iframe src="https://www.youtube.com/embed/GUmJ_vFy5b8"
+            title="NTV Interview — Marilyn Kamuru on Unconstitutional" referrerpolicy="strict-origin-when-cross-origin"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="bl-video-caption">NTV Interview</p>
+      </div>
+
+      <div class="bl-video reveal">
+        <div class="bl-video-frame">
+          <iframe src="https://www.youtube.com/embed/rNvZIOIMG1M"
+            title="Spice FM Interview — Marilyn Kamuru on Unconstitutional" loading="lazy" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p class="bl-video-caption">Spice FM Interview</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="container">
+    <div class="section-head-split reveal">
+      <div>
+        <span class="eyebrow">Shop</span>
+        <h2 class="section-title" style="margin-bottom: 0;">Branded merchandise</h2>
+      </div>
+      <a href="{{ url_for('shop.catalogue') }}" class="link-arrow">Shop all <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    <div class="merch-grid">
+      <a href="{{ url_for('shop.catalogue') }}?category=books" class="merch-card reveal">
+        <div class="merch-img"><img loading="lazy"
+            src="../../static/images/Unconstitutional Hardcover Book - Version.webp" alt="Notebook Set">
+        </div>
+        <div class="merch-info">
+          <h4>Hardcopy Book</h4><span class="price">KSh 3,000</span>
+        </div>
+      </a>
+      <a href="{{ url_for('shop.catalogue') }}?category=merch" class="merch-card reveal">
+        <div class="merch-img"><img loading="lazy"
+            src="../../static/images/tote-bag-mockup-of-a-pretty-woman-in-the-street-26692.webp" alt="Signature Tote">
+        </div>
+        <div class="merch-info">
+          <h4>Signature Tote</h4><span class="price">KSh 1,500</span>
+        </div>
+      </a>
+      <a href="{{ url_for('shop.catalogue') }}?category=merch" class="merch-card reveal">
+        <div class="merch-img"><img loading="lazy"
+            src="../../static/images/back-view-mockup-of-a-woman-wearing-a-bella-canvas-t-shirt-m39788.webp"
+            alt="Writer Shirt"></div>
+        <div class="merch-info">
+          <h4>Writer Shirt</h4><span class="price">KSh 2,000</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/base.js') }}"></script>
+{% endblock %}

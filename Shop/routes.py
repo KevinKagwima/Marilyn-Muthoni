@@ -8,11 +8,11 @@ from .form import CheckoutForm, PaymentForm
 from flask_caching import Cache, CachedResponse
 from flask_redis import FlaskRedis
 
-shop = Blueprint("shop", __name__, url_prefix="/shop")
+shop = Blueprint("shop", __name__)
 cache = Cache()
 redis_client = FlaskRedis()
 
-@shop.route("/")
+@shop.route("/shop")
 def catalogue():
   cart_id = session.get("cart_id")
   if cart_id:
