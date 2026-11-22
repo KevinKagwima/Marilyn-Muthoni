@@ -1,18 +1,54 @@
 {% extends "base.html" %}
 
 {% block title %}
-Something Went Wrong · {{ p_full_name }}
+500 - Internal Server Error
+{% endblock %}
+
+{% block meta_description %}
+Something broke on our end while preparing this page, it's not you, it's us. Try again in a moment, or let us know if it
+keeps happening.
+{% endblock %}
+
+{% block body_class %}
+error-page
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/error.css') }}">
 {% endblock %}
 
 {% block content %}
-<section class="section" style="padding-top: 180px; text-align: center;">
+<section class="error-hero">
   <div class="container">
-    <span class="eyebrow">500</span>
-    <h1 class="section-title">Something went wrong</h1>
-    <p style="color: var(--muted); max-width: 480px; margin: 0 auto 2rem;">
-      We're aware of the issue. Please try again in a moment, or head back home.
-    </p>
-    <a href="{{ url_for('home.index') }}" class="btn btn-primary">Back to Home</a>
+    <div class="error-grid">
+
+      <div class="error-copy reveal">
+        <span class="eyebrow">System Down</span>
+        <h1 class="error-title">Internal Server Error</h1>
+        <p class="error-sub">
+          Something broke on our end while preparing this page - it's not you, it's us. Try again in a moment, or let us
+          know if it keeps happening.
+        </p>
+        <div class="error-actions">
+          <a href="{{ url_for('home.index') }}" class="btn btn-primary">
+            <i class="bi bi-house-door me-1"></i>
+            Back to Home
+          </a>
+          <a href="{{ url_for('shop.catalogue') }}" class="btn btn-outline">
+            <i class="bi bi-bag me-1"></i>
+            Visit the Shop
+          </a>
+        </div>
+      </div>
+
+      <div class="error-visual reveal" aria-hidden="true">
+        <div class="error-visual-decoration"></div>
+        <div class="error-visual-bookmark"></div>
+        <span class="error-visual-number">500</span>
+        <span class="error-visual-label">Internal Server Error</span>
+      </div>
+
+    </div>
   </div>
 </section>
 {% endblock %}

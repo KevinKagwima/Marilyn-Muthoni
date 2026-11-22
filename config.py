@@ -12,8 +12,5 @@ class Config:
   SESSION_COOKIE_HTTPONLY = True
   SESSION_COOKIE_SAMESITE = "Lax"
 
-  ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "admin@example.com")
-  ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Admin@123")
-
-  CACHE_TYPE = "SimpleCache"
+  CACHE_TYPE = "RedisCache"
   CACHE_REDIS_URL = os.environ.get("REDIS_URL")

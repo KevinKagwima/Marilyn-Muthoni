@@ -6,6 +6,7 @@ from flask_migrate import Migrate
 from config import Config
 from Models.user import User
 from Home.routes import home
+from Errors.handlers import errors
 from Auth.routes import auth
 from Shop.routes import shop, cache, redis_client
 from Admin.routes import admin
@@ -19,6 +20,7 @@ def create_app():
   Migrate(app, db)
 
   app.register_blueprint(home)
+  app.register_blueprint(errors)
   app.register_blueprint(auth)
   app.register_blueprint(shop)
   app.register_blueprint(admin)
@@ -34,7 +36,7 @@ def create_app():
   @login_manager.user_loader
   def load_user(user_id):
     try:
-      return User.query.filter_by(id=user_id).first()
+      return User.query.filter_by(unique_id=user_id).first()
     except:
       flash("Unable to load user model", category="danger")
       abort(500)

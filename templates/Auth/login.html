@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Sign In · {{ profile.full_name if profile else 'Marilyn Kamuru' }} Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <link rel="icon" type="image/x-icon" href="../static/images/favicon_io/android-chrome-192x192.png">
+  <link rel="icon" type="image/x-icon" href="../static/images/favicon_io/android-chrome-512x512.png">
+  <link rel="icon" type="image/x-icon" href="../static/images/favicon_io/favicon.ico">
+  <link rel="apple-touch-icon" href="../static/images/favicon_io/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body class="login-body">
+
+  <div class="login-shell">
+    <aside class="login-brand" aria-hidden="true">
+      <div class="login-brand-inner">
+
+        <div class="login-brand-mark">
+          <span class="login-brand-name">
+            Marilyn M. Kamuru
+          </span>
+          <span class="login-brand-tagline">
+            FEMINIST | LAWYER | POLITICAL STRATEGIST | WRITER | ENTREPRENEUR
+          </span>
+        </div>
+
+        <div class="login-brand-quote">
+          <i class="bi bi-quote login-brand-quote-mark"></i>
+          <p>
+            Women are sovereign — and all branches of government lack the
+            constitutional authority to derogate from this sovereignty.
+          </p>
+          <span class="login-brand-quote-source">
+            — from <em>Unconstitutional</em>
+          </span>
+        </div>
+
+        <footer class="login-brand-footer">
+          <span>Private area</span>
+          <span>© {{ now.year if now else 2026 }}</span>
+        </footer>
+
+        <span class="login-brand-decoration" aria-hidden="true"></span>
+      </div>
+    </aside>
+
+    <main class="login-main">
+
+      <div class="login-main-inner">
+
+        {# Compact brand for mobile #}
+        <div class="login-mobile-brand">
+          <span class="login-mobile-name">
+            {{ profile.full_name if profile else 'Marilyn Kamuru' }}
+          </span>
+          <span class="login-mobile-tag">Admin</span>
+        </div>
+
+        <div class="login-header">
+          <span class="login-eyebrow">Sign in</span>
+          <h1 class="login-title">Welcome back.</h1>
+          <p class="login-sub">
+            Enter your credentials to access the admin dashboard.
+          </p>
+        </div>
+
+        {# Flash messages #}
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="login-flash-stack">
+          {% for category, message in messages %}
+          <div class="login-flash login-flash--{{ category }}">
+            <i class="bi bi-{{ 'exclamation-circle' if category == 'danger' else 'check-circle' }}"></i>
+            <span>{{ message }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST" class="login-form" novalidate>
+          {{ form.hidden_tag() }}
+
+          <div class="login-field">
+            {{ form.email.label(class="login-label") }}
+            <div class="login-input-wrap">
+              <i class="bi bi-envelope login-input-icon"></i>
+              {{ form.email(
+              class="login-input",
+              placeholder="you@example.com",
+              autocomplete="email",
+              autofocus=true,
+              id="loginEmail",
+              ) }}
+            </div>
+            {% for e in form.email.errors %}
+            <div class="login-field-error">{{ e }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="login-field">
+            {{ form.password.label(class="login-label") }}
+            <div class="login-input-wrap">
+              <i class="bi bi-lock login-input-icon"></i>
+              {{ form.password(
+              class="login-input",
+              placeholder="Enter your password",
+              autocomplete="current-password",
+              id="loginPassword",
+              ) }}
+              <button type="button" class="login-toggle-pw" id="togglePassword" aria-label="Show password"
+                aria-pressed="false">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            {% for e in form.password.errors %}
+            <div class="login-field-error">{{ e }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="login-row">
+            <label class="login-check">
+              {{ form.remember_me(class="login-check-input") }}
+              <span class="login-check-box"></span>
+              <span class="login-check-label">Keep me signed in</span>
+            </label>
+          </div>
+
+          {{ form.submit(class="login-submit") }}
+
+        </form>
+
+        <div class="login-footer">
+          <a href="{{ url_for('home.index') }}" class="login-back">
+            <i class="bi bi-arrow-left"></i> Back to site
+          </a>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Password show/hide toggle ---------- */
+      const pwInput = document.getElementById('loginPassword');
+      const toggle = document.getElementById('togglePassword');
+      if (pwInput && toggle) {
+        toggle.addEventListener('click', () => {
+          const showing = pwInput.type === 'text';
+          pwInput.type = showing ? 'password' : 'text';
+          toggle.setAttribute('aria-pressed', showing ? 'false' : 'true');
+          toggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+          toggle.innerHTML = showing
+            ? '<i class="bi bi-eye"></i>'
+            : '<i class="bi bi-eye-slash"></i>';
+          pwInput.focus();
+        });
+      }
+
+      /* ---------- Auto-dismiss flash after 6s ---------- */
+      document.querySelectorAll('.login-flash').forEach((el) => {
+        setTimeout(() => {
+          el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          setTimeout(() => el.remove(), 400);
+        }, 6000);
+      });
+    })();
+  </script>
+</body>
+
+</html>

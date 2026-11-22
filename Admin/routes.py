@@ -1,4 +1,5 @@
-from flask import Blueprint, render_template, request, flash, redirect, url_for, session, make_response
+from flask import Blueprint, render_template, flash, redirect, url_for, make_response
+from flask_login import login_required, fresh_login_required
 from Models.book import *
 from Models.product import *
 from Models.order import Order, Cart, CartItem
@@ -11,6 +12,8 @@ from Shop.routes import cache
 admin = Blueprint("admin", __name__, url_prefix="/admin")
 
 @admin.route("/dashboard")
+@login_required
+@fresh_login_required
 def dashboard():
   books = Book.query.all()
   
@@ -24,6 +27,8 @@ def dashboard():
   )
 
 @admin.route("/books")
+@login_required
+@fresh_login_required
 def books():
   books = Book.query.all()
   
@@ -37,6 +42,8 @@ def books():
   )
 
 @admin.route("/add-book", methods=["POST", "GET"])
+@login_required
+@fresh_login_required
 def add_book():
   form = BookForm()
   
@@ -71,6 +78,8 @@ def add_book():
   )
 
 @admin.route("/edit-book/<string:book_slug>", methods=["POST", "GET"])
+@login_required
+@fresh_login_required
 def edit_book(book_slug):
   book = Book.query.filter_by(slug=book_slug).first()
   if not book:
@@ -95,6 +104,8 @@ def edit_book(book_slug):
   return render_template("Admin/add-book.html", form=form, book=book)
 
 @admin.route("/delete-book/<string:book_slug>", methods=["POST", "GET"])
+@login_required
+@fresh_login_required
 def delete_book(book_slug):
   cache.clear()
   book = Book.query.filter_by(slug=book_slug).first()
@@ -107,6 +118,8 @@ def delete_book(book_slug):
   return redirect(url_for("admin.books"))
 
 @admin.route("/merchendise")
+@login_required
+@fresh_login_required
 def products():
   products = Product.query.all()
   
@@ -120,6 +133,8 @@ def products():
   )
 
 @admin.route("/add-product", methods=["POST", "GET"])
+@login_required
+@fresh_login_required
 def add_product():
   form = ProductForm()
     
@@ -149,6 +164,8 @@ def add_product():
   )
 
 @admin.route("/edit-merchendise/<string:product_slug>", methods=["POST", "GET"])
+@login_required
+@fresh_login_required
 def edit_product(product_slug):
   product = Product.query.filter_by(slug=product_slug).first()
   if not product:
@@ -176,6 +193,8 @@ def edit_product(product_slug):
   )
 
 @admin.route("/remove-merchendise/<string:product_slug>")
+@login_required
+@fresh_login_required
 def delete_product(product_slug):
   cache.clear()
   product = Product.query.filter_by(slug=product_slug).first()
@@ -188,6 +207,8 @@ def delete_product(product_slug):
   return redirect(url_for("admin.products"))
 
 @admin.route("/orders")
+@login_required
+@fresh_login_required
 def orders():
   orders = Order.query.all()
   
@@ -201,6 +222,8 @@ def orders():
   )
 
 @admin.route("/order/<int:order_id>")
+@login_required
+@fresh_login_required
 def order_detail(order_id):
   order = Order.query.filter_by(unique_id=order_id).first()
   if not order:
@@ -225,6 +248,8 @@ def order_detail(order_id):
   )
 
 @admin.route("/verify-payment/<int:payment_id>/<int:order_id>")
+@login_required
+@fresh_login_required
 def verify_payment(payment_id, order_id):
   cache.clear()
   payment = Payment.query.filter_by(unique_id=payment_id, status="pending").first()
@@ -247,6 +272,8 @@ def verify_payment(payment_id, order_id):
   return redirect(url_for('admin.order_detail', order_id=order.unique_id))
 
 @admin.route("/remove-order/<int:order_id>")
+@login_required
+@fresh_login_required
 def delete_order(order_id):
   cache.clear()
   order = Order.query.filter_by(unique_id=order_id, status="active").first()

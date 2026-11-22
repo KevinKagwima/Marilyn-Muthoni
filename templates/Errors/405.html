@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}
+405 - Method Not Allowed
+{% endblock %}
+
+{% block meta_description %}
+Turned from the wrong side
+{% endblock %}
+
+{% block body_class %}
+error-page
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/error.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="error-hero">
+  <div class="container">
+    <div class="error-grid">
+
+      <div class="error-copy reveal">
+        <span class="eyebrow">Page Not Working</span>
+        <h1 class="error-title">Method Not Allowed</h1>
+        <p class="error-sub">
+          The page exists, but not in the way you tried to reach it. Head back to where you came from, or start fresh
+          from the homepage
+        </p>
+        <div class="error-actions">
+          <a href="{{ url_for('home.index') }}" class="btn btn-primary">
+            <i class="bi bi-house-door me-1"></i>
+            Back to Home
+          </a>
+          <a href="{{ url_for('shop.catalogue') }}" class="btn btn-outline">
+            <i class="bi bi-bag me-1"></i>
+            Visit the Shop
+          </a>
+        </div>
+      </div>
+
+      <div class="error-visual reveal" aria-hidden="true">
+        <div class="error-visual-decoration"></div>
+        <div class="error-visual-bookmark"></div>
+        <span class="error-visual-number">405</span>
+        <span class="error-visual-label">Page missing</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -16,7 +16,8 @@ redis_client = FlaskRedis()
 def catalogue():
   cart_id = session.get("cart_id")
   if cart_id:
-    cart = Cart.query.get(cart_id)
+    cart = Cart.query.filter_by(id=cart_id, status="active").first()
+    
     context = {
       "books": Book.query.all(),
       "merchandise" : Product.query.all(),
@@ -115,7 +116,7 @@ def update_cart_total(cart_id):
 @shop.route("/cart")
 def cart():
   cart_id = session.get("cart_id")
-  cart = Cart.query.get(cart_id)
+  cart = Cart.query.filter_by(id=cart_id, status="active").first()
   if not cart:
     flash("Cart not found", "Danger")
     return redirect(url_for('shop.catalogue'))

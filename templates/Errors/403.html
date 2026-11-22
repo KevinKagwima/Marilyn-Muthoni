@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}
+403 - Forbidden
+{% endblock %}
+
+{% block meta_description %}
+Reserved for another reader
+{% endblock %}
+
+{% block body_class %}
+error-page
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/error.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="error-hero">
+  <div class="container">
+    <div class="error-grid">
+
+      <div class="error-copy reveal">
+        <span class="eyebrow">Page Is Forbidden</span>
+        <h1 class="error-title">Page Is Forbidden</h1>
+        <p class="error-sub">
+          You have access to the site, but not to this page. If you believe you should be allowed here, please get in
+          touch
+        </p>
+        <div class="error-actions">
+          <a href="{{ url_for('home.index') }}" class="btn btn-primary">
+            <i class="bi bi-house-door me-1"></i>
+            Back to Home
+          </a>
+          <a href="{{ url_for('shop.catalogue') }}" class="btn btn-outline">
+            <i class="bi bi-bag me-1"></i>
+            Visit the Shop
+          </a>
+        </div>
+      </div>
+
+      <div class="error-visual reveal" aria-hidden="true">
+        <div class="error-visual-decoration"></div>
+        <div class="error-visual-bookmark"></div>
+        <span class="error-visual-number">403</span>
+        <span class="error-visual-label">Page missing</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
