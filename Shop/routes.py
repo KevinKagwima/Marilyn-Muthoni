@@ -7,6 +7,7 @@ from Models.payment import Payment
 from .form import CheckoutForm, PaymentForm
 from flask_caching import Cache, CachedResponse
 from flask_redis import FlaskRedis
+from Utils.email import customer_payment_email, new_order_email_admin
 
 shop = Blueprint("shop", __name__)
 cache = Cache()
@@ -325,10 +326,11 @@ def process_payment(order_id):
     if not order:
       flash("Order not found", "danger")
       return redirect(url_for("shop.checkout"))
+
     order_payment = Payment.query.filter_by(status="Pending", order_id=order.id).first()
     if order_payment:
-      flash("You have a pending order. Clear it to add another one", "warning")
-      return redirect(url_for("shop.payment", order_id=order.unique_id))
+      flash("You already have a pending order", "warning")
+      return redirect(url_for("shop.payment_confirmation", payment_id=order_payment.unique_id))
 
     new_payment = Payment(
       mpesa_code = request.form.get("mpesa_code"),
@@ -336,6 +338,17 @@ def process_payment(order_id):
     )
     db.session.add(new_payment)
     db.session.commit()
+
+    email_message = {
+      "order_id": f"{order.unique_id}",
+      "customer_name": f"{order.customer_name}",
+      "customer_email": f"{order.email}",
+      "order_note": f"{order.notes}",
+    }
+    customer_payment_email(**email_message)
+
+    new_order_email_admin(**email_message)
+    
     flash("Thank you for your payment.Your payment will be verified soon", "success")
 
     return redirect(url_for("shop.payment_confirmation", payment_id=new_payment.unique_id))

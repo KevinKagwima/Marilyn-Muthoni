@@ -8,6 +8,7 @@ from .form import BookForm, ProductForm
 from slugify import slugify
 from flask_caching import CachedResponse
 from Shop.routes import cache
+from Utils.email import payment_confirmation_email
 
 admin = Blueprint("admin", __name__, url_prefix="/admin")
 
@@ -269,6 +270,14 @@ def verify_payment(payment_id, order_id):
   payment.status = "Confirmed"
   db.session.commit()
   flash("Payment confirmed successfully", "info")
+
+  email_message = {
+    "order_id": f"{order.unique_id}",
+    "customer_name": f"{order.customer_name}",
+    "customer_email": f"{order.email}",
+  }
+  payment_confirmation_email(**email_message)
+
   return redirect(url_for('admin.order_detail', order_id=order.unique_id))
 
 @admin.route("/remove-order/<int:order_id>")

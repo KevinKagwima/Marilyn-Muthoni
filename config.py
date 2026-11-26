@@ -12,5 +12,5 @@ class Config:
   SESSION_COOKIE_HTTPONLY = True
   SESSION_COOKIE_SAMESITE = "Lax"
 
-  CACHE_TYPE = "RedisCache"
+  CACHE_TYPE = "SimpleCache"
   CACHE_REDIS_URL = os.environ.get("REDIS_URL")
